@@ -35,9 +35,9 @@ foreach $file (@filelist) {
     &bib::close;
     open(BFILE, $file);
     while (<BFILE>) {
-      next unless /^\s*\@/o;
-      ($ty) = /^\s*\@\s*(\w+)/;
+      next unless ($ty) = /^\s*\@\s*(\w+)/;
       $ty =~ tr/A-Z/a-z/;
+      next if $ty =~ /^(?:string|preamble|comment)$/;
       $type{$ty}++;
     }
     close(BFILE);
